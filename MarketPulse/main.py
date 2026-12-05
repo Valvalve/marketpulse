@@ -3,6 +3,7 @@ import dotenv
 import psycopg
 import math
 from datetime import datetime
+from database.connection import connect_to_database
 
 class Color:
     RED = '\033[31m'
@@ -46,7 +47,7 @@ ticker_list = stocks
 parameters = {
     "symbol_or_symbols": ticker_list,
     "start": datetime(2026, 1, 1),
-    "end": datetime(2026, 11, 21),
+    "end": datetime(2026, 12, 5),
     "timeframe": TimeFrame.Minute,
     "feed": DataFeed.IEX
 }
@@ -73,20 +74,12 @@ print(records[0])
 print(len(records))
 
 
-#PostGre SQL connection code:
-#Grab connection credentials from .env to connect to database and print succesess message.
-# PostgreSQL connection and data insertion
-with psycopg.connect(
-    host=os.environ.get("DB_HOST"),
-    port=os.environ.get("DB_PORT"),
-    dbname=os.environ.get("DB_NAME"),
-    user=os.environ.get("DB_USER"),
-    password=os.environ.get("DB_PASSWORD")
-) as conn:
+conn = connect_to_database()
 
-    print("Connected to PostgreSQL successfully!")
 
-    #Open a cursor (point towards) to perform database operations
+
+def historical_backfill():
+        #Open a cursor (point towards) to perform database operations
     with conn.cursor() as cursor:
 
         #Do as many times as there records div 10000 so about 40 times.
@@ -109,7 +102,13 @@ with psycopg.connect(
             )
             print(f"Batch {i + 1} has been loaded.")
         print(f"{Color.GREEN}All batches has been loaded.{Color.RESET}")
+        pass
 
+
+
+def incremental_update():
+    #somthing
+    pass
 
 
 
