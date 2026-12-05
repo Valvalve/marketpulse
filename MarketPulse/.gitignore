@@ -1,0 +1,10 @@
+#Do below so that you can ignore sensitive information and 
+#files that are not needed in the repository
+
+#ignore credentials
+.env
+#ignore virtual environment
+.venv/
+#ignore python cache
+__pycache__/
+*pyc
