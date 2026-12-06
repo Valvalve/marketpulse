@@ -1,6 +1,8 @@
 import psycopg
 import os
 
+#This connects to the postgre database via the credentials stored in the .env
+
 def connect_to_database():
     conn = psycopg.connect(
         host=os.environ.get("DB_HOST"),
