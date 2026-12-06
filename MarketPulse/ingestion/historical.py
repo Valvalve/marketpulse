@@ -22,7 +22,7 @@ def historical_backfill(database_connection, alpaca_client, ticker_list, start_d
     with database_connection.cursor() as cursor:
     
             #Do as many times as there records div batch_size
-            for i in range(0,math.ceil(len(records)/batch_size)):
+            for i in range(0, math.ceil(len(records)/batch_size)):
     
                 batch = records[batch_size*i:batch_size*(i+1)] #select current batch from the records
 
